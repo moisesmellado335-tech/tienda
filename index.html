@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mellado | Herramientas Profesionales</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    let carrito = [];
+    let total = 0;
+
+    const botones = document.querySelectorAll(".agregar-carrito");
+
+    const listaCarrito = document.getElementById("lista-carrito");
+
+    const totalElemento = document.getElementById("total");
+
+    const contador = document.getElementById("contador-carrito");
+
+    botones.forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            const producto = boton.dataset.producto;
+
+            const precio = parseInt(boton.dataset.precio);
+
+            carrito.push({
+                producto,
+                precio
+            });
+
+            total += precio;
+
+            actualizarCarrito();
+
+        });
+
+    });
+
+ function actualizarCarrito(){
+
+    listaCarrito.innerHTML = "";
+
+    carrito.forEach((item, index) => {
+
+        const li = document.createElement("li");
+
+        li.className =
+        "list-group-item d-flex justify-content-between align-items-center";
+
+        li.innerHTML = `
+
+        <div>
+            <span>${item.producto}</span>
+            <br>
+            <strong>$${item.precio.toLocaleString()}</strong>
+        </div>
+
+        <button class="btn btn-danger btn-sm eliminar">
+            <i class="bi bi-trash"></i>
+        </button>
+
+        `;
+
+        listaCarrito.appendChild(li);
+
+        const botonEliminar =
+        li.querySelector(".eliminar");
+
+        botonEliminar.addEventListener("click", () => {
+
+            total -= item.precio;
+
+            carrito.splice(index, 1);
+
+            actualizarCarrito();
+
+        });
+
+    });
+
+    totalElemento.textContent =
+    total.toLocaleString();
+
+    contador.textContent =
+    carrito.length;
+
+}
+});
+
+</script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-tools"></i> Mellado
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-center">
+
+                    <li class="nav-item ms-3">
+
+    <button class="btn btn-warning position-relative" data-bs-toggle="offcanvas" data-bs-target="#carritoCanvas">
+
+        <i class="bi bi-cart3"></i>
+
+        <span id="contador-carrito"
+        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+            0
+
+        </span>
+
+    </button>
+
+</li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+
+        <div class="container text-center text-white">
+
+            <h1 class="display-3 fw-bold">
+                Herramientas Profesionales
+            </h1>
+
+            <p class="lead mt-3 mb-4">
+                Equipá tu taller con productos de máxima calidad.
+            </p>
+
+            <a href="#productos" class="btn btn-warning btn-lg fw-bold px-5">
+                Ver catálogo
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="py-5">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Nuestros Productos</h2>
+
+                <p class="text-secondary">
+                    Elegí la herramienta ideal para tus trabajos.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- PRODUCTO 1 -->
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="card h-100 shadow border-0 product-card">
+
+                        <img src="taladro.webp" class="card-img-top" alt="Taladro" width="10px";>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                Taladro Inalámbrico
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                Taladro profesional con batería recargable.
+                            </p>
+
+                            <h4 class="precio">$149.999</h4>
+
+                            <label class="mt-3">Cantidad</label>
+
+                            <input type="number" class="form-control mb-3" value="1" min="1">
+
+                            <button 
+class="btn btn-warning fw-bold mt-auto agregar-carrito"
+data-producto="Taladro Inalámbrico"
+data-precio="149999">
+
+<i class="bi bi-cart-plus"></i> Agregar
+
+</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTO 2 -->
+               <div class="col-md-6 col-lg-3">
+
+                    <div class="card h-100 shadow border-0 product-card">
+
+                        <img src="amoladora.webp" class="card-img-top" alt="Amoladora">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                Amoladora Angular
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                Ideal para cortes y trabajos de precisión.
+                            </p>
+
+                            <h4 class="precio">$119.999</h4>
+
+                            <label class="mt-3">Cantidad</label>
+
+                            <input type="number" class="form-control mb-3" value="1" min="1">
+
+                            <button 
+class="btn btn-warning fw-bold mt-auto agregar-carrito"
+data-producto="Amoladora Angular"
+data-precio="119999">
+
+<i class="bi bi-cart-plus"></i> Agregar
+
+</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTO 3 -->
+               <div class="col-md-6 col-lg-3">
+
+                    <div class="card h-100 shadow border-0 product-card">
+
+                        <img src="cajdeherramientas.webp" class="card-img-top" alt="Caja de herramientas">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                Caja de Herramientas
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                Caja resistente con múltiples compartimientos.
+                            </p>
+
+                            <h4 class="precio">$54.999</h4>
+
+                            <label class="mt-3">Cantidad</label>
+
+                            <input type="number" class="form-control mb-3" value="1" min="1">
+
+                          <button 
+class="btn btn-warning fw-bold mt-auto agregar-carrito"
+data-producto="Caja de Herramientas"
+data-precio="54999">
+
+<i class="bi bi-cart-plus"></i> Agregar
+
+</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTO 4 -->
+             <div class="col-md-6 col-lg-3">
+
+                    <div class="card h-100 shadow border-0 product-card">
+
+                        <img src="destornilladores.webp" class="card-img-top" alt="Destornilladores">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                Set Destornilladores
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                Kit completo para trabajos eléctricos.
+                            </p>
+
+                            <h4 class="precio">$34.999</h4>
+
+                            <label class="mt-3">Cantidad</label>
+
+                            <input type="number" class="form-control mb-3" value="1" min="1">
+
+                           <button 
+class="btn btn-warning fw-bold mt-auto agregar-carrito"
+data-producto="Destornilladores"
+data-precio="34999">
+
+<i class="bi bi-cart-plus"></i> Agregar
+
+</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTO 5 -->
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="card h-100 shadow border-0 product-card">
+
+                        <img src="hidro.webp" class="card-img-top" alt="Hidrolavadora">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                Hidrolavadora
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                Potencia extrema para limpieza profesional.
+                            </p>
+
+                            <h4 class="precio">$179.999</h4>
+
+                            <label class="mt-3">Cantidad</label>
+
+                            <input type="number" class="form-control mb-3" value="1" min="1">
+
+                           <button 
+class="btn btn-warning fw-bold mt-auto agregar-carrito"
+data-producto="Hidrolavadora"
+data-precio="179999">
+
+<i class="bi bi-cart-plus"></i> Agregar
+
+</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTO 6 -->
+               <div class="col-md-6 col-lg-3">
+
+                    <div class="card h-100 shadow border-0 product-card">
+
+                        <img src="soldadora.webp" class="card-img-top" alt="Soldadora">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                Soldadora Inverter
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                Compacta y potente para trabajos industriales.
+                            </p>
+
+                            <h4 class="precio">$259.999</h4>
+
+                            <label class="mt-3">Cantidad</label>
+
+                            <input type="number" class="form-control mb-3" value="1" min="1">
+
+                           <button 
+class="btn btn-warning fw-bold mt-auto agregar-carrito"
+data-producto="Soldadora"
+data-precio="259999">
+
+<i class="bi bi-cart-plus"></i> Agregar
+
+</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacto" class="footer text-white py-4">
+
+        <div class="container text-center">
+
+            <h4 class="fw-bold">
+               Mellado
+            </h4>
+
+            <p>
+                Herramientas profesionales para cada proyecto.
+            </p>
+
+            <div class="d-flex justify-content-center gap-4 fs-4 mt-3">
+                <i class="bi bi-instagram"></i>
+                <i class="bi bi-whatsapp"></i>
+                <i class="bi bi-facebook"></i>
+            </div>
+
+            <p class="mt-4 text-secondary">
+                © 2026 Mellado - Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+<!-- CARRITO -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="carritoCanvas">
+
+    <div class="offcanvas-header">
+
+        <h5 class="offcanvas-title fw-bold">
+            🛒 Carrito
+        </h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <ul id="lista-carrito" class="list-group mb-3">
+
+        </ul>
+
+        <h4 class="fw-bold">
+            Total: $<span id="total">0</span>
+        </h4>
+
+    </div>
+
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
